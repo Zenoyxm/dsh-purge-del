@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "彻底清理 (dsh-purge-del)",
+    "description": "真实删除会话与工作区，进应用内回收站可恢复。"
+  }
+}

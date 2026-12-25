@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Thorough cleanup (dsh-purge-del)",
+    "description": "Really deletes sessions and workspaces into a restorable in-app trash."
+  }
+}
