@@ -80,3 +80,9 @@ node test/smoke.mjs        # 112 项断言：路由鉴权、活跃拒绝、404�
 ## License
 
 MIT
+
+## 发现与安装
+
+- **发现页**：启用实验性组合包「自定义插件索引」，添加索引源 `git+https://github.com/Zenoyxm/dsh-purge-del.git`（索引文件 `index.json` 在仓库根），在「发现」标签页搜索「彻底清理」或 `dsh-purge-del` 安装。
+- **直装**（需本机有 git）：`dsh plugin --profile desktop add "git+https://github.com/Zenoyxm/dsh-purge-del.git#a30c98951612a0ee03674f5eed635195a4a78f99"`。
+- 社区市场按 `dsh-plugin` 等 topic 自动抓取公开仓库；未被收录前也可添加上面的索引源。

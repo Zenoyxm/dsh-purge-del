@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "彻底清理",
+    "en": "Thorough cleanup"
+  },
+  "description": {
+    "zh": "DSH 插件索引：dsh-purge-del（彻底清理）",
+    "en": "DSH plugin index: dsh-purge-del (thorough cleanup)"
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-purge-del",
+      "title": {
+        "zh": "彻底清理 (dsh-purge-del)",
+        "en": "Thorough cleanup (dsh-purge-del)"
+      },
+      "description": {
+        "zh": "真实删除会话与工作区，进应用内回收站可恢复。",
+        "en": "Really deletes sessions and workspaces into a restorable in-app trash."
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRob3JvdWdoIGNsZWFudXAiPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QwNWE1YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNOC41IDEyLjVoMTkiLz4KICAgIDxwYXRoIGQ9Ik0xNSAxMi41di0yLjZhMiAyIDAgMCAxIDItMmgyYTIgMiAwIDAgMSAyIDJ2Mi42Ii8+CiAgICA8cGF0aCBkPSJNMTAuOCAxMi41bDEuNiAxNS4yYTIuNCAyLjQgMCAwIDAgMi40IDIuMWg2LjRhMi40IDIuNCAwIDAgMCAyLjQtMi4xbDEuNi0xNS4yIi8+CiAgICA8cGF0aCBkPSJNMTYgMTcuNXY3LjVNMjAgMTcuNXY3LjUiLz4KICA8L2c+Cjwvc3ZnPg==",
+      "author": "yx",
+      "repository": {
+        "url": "https://github.com/Zenoyxm/dsh-purge-del"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "session",
+          "workspace",
+          "delete",
+          "purge"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798180341,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Zenoyxm/dsh-purge-del.git",
+            "commit": "a30c98951612a0ee03674f5eed635195a4a78f99"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}
