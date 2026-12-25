@@ -14,8 +14,8 @@ DeepSeek Harness 的「真删除」插件。官方会话菜单只有**归档**�
 ## 安装
 
 - **npm 源（安装机无需 git）**：DSH「插件」页「添加插件」搜 `dsh-purge-del` 安装；或命令行 `dsh plugin --profile desktop add dsh-purge-del`。包页：https://www.npmjs.com/package/dsh-purge-del
-- **发现页**：启用实验性组合包「自定义插件索引」，添加索引源 `git+https://github.com/Zenoyxm/dsh-purge-del.git`（索引文件在仓库根），在「发现」标签页搜索「彻底清理」或 `dsh-purge-del` 安装。
-- **直装**（需本机有 git）：`dsh plugin --profile desktop add "git+https://github.com/Zenoyxm/dsh-purge-del.git#fc4aa1dfe499364ab9e7f40223d9073fa3b34f94"`
+- **发现页**：启用实验性组合包「自定义插件索引」，添加索引源 `git+https://github.com/Zenoyxm/dsh-purge-del.git`（索引文件在仓库根），在「发现」标签页搜索「彻底清理」或 `dsh-purge-del` 安装。索引源与索引内条目源均为 git+https，读取与安装都需安装机有 git；无 git 的机器走上面的 npm 源。
+- **直装**（需本机有 git 且 dsh CLI 在 PATH；Desktop 自带版不含 CLI）：`dsh plugin --profile desktop add "git+https://github.com/Zenoyxm/dsh-purge-del.git#fc4aa1dfe499364ab9e7f40223d9073fa3b34f94"`
 - **本地目录**：插件页「添加插件」选择目录。
 
 ## 已知限制
