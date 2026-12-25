@@ -1,7 +1,7 @@
 /**
  * Client half of dsh-purge-del.
  *
- * One surface in M1: a "删除会话…" entry in every session row menu, opening a
+ * Surfaces: a "删除会话…" entry in every session row menu, opening a
  * confirmation dialog that previews what will be removed (accounting state,
  * child sessions with checkboxes — all ticked by default — and scheduled
  * tasks referencing the session) and then posts the delete to the host.
@@ -512,7 +512,7 @@ window.__ModuleLoader__.load({
 
     // ------------------------------------------------------------ components
 
-    // --- in-app trash (M3) ---------------------------------------------------
+    // --- in-app trash ---------------------------------------------------------
 
     /** @type {{open: boolean, loading: boolean, entries: Array<object>, sel: Set<string>, working: boolean, progress: string, error: string | null, confirmEmpty: boolean, wsOpen: boolean, wsId: string, wsTitle: string, wsPath: string | null, wsCount: number | null, wsWorking: boolean, wsError: string | null, stOpen: boolean, stAsk: boolean, stCascade: boolean, stWorking: boolean, stError: string | null}} */
     let center = {
@@ -876,7 +876,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    // --- plugin settings (M3b) ------------------------------------------------
+    // --- plugin settings ------------------------------------------------------
     // Switches live in their own storage file; the client reads them at apply
     // and whenever the settings dialog opens.
 

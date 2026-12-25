@@ -1193,7 +1193,7 @@ async function inspectSession(ctx, sessionId) {
 
 // --- diagnostic log ----------------------------------------------------------
 
-// --- M2: storage survey, workspace deep delete, batch ------------------------
+// --- workspace deep delete and batch -----------------------------------------
 
 /** Every session directory id on disk, keyed by its bare uuid. */
 function diskSessionIndex() {
