@@ -1,7 +1,7 @@
 {
   "name": "dsh-purge-del",
   "version": "0.2.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "author": "yx",
   "description": "Really delete sessions and workspaces instead of only archiving them",
@@ -35,14 +35,9 @@
     "locale/*.json",
     "icon.svg",
     "docs/preview.svg",
-    "docs/设计方案.md",
     "LICENSE",
-    "README.md",
-    "test"
+    "README.md"
   ],
-  "scripts": {
-    "test": "node test/smoke.mjs"
-  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -57,5 +52,8 @@
         "@deepseek-ai/dsh-client-ui-settings-general"
       ]
     }
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
   }
 }
