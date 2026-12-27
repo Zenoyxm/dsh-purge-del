@@ -350,6 +350,30 @@ async function readGlobalSets(ctx) {
 }
 
 /**
+ * The workspace's main directory across DSH releases: 0.4 keeps it in the
+ * owned environment (workspace storage v3, `Workspace.path` removed), earlier
+ * releases name it on `Workspace.path`. Returns null when neither exists.
+ * @param {any} ctx
+ * @param {any} workspace
+ */
+function workspaceDirectory(ctx, workspace) {
+  if (workspace === null || typeof workspace !== 'object') return null
+  const environmentId = typeof workspace.defaultEnvironmentId === 'string' ? workspace.defaultEnvironmentId : ''
+  if (environmentId !== '') {
+    const environments = ctx.get('workspaceRegistry')?.environments ?? null
+    if (environments !== null && typeof environments.mainDirectory === 'function') {
+      try {
+        const directory = environments.mainDirectory(environmentId)
+        if (typeof directory === 'string' && directory !== '') return directory
+      } catch {
+        // unknown environment id: fall through to the legacy path field
+      }
+    }
+  }
+  return typeof workspace.path === 'string' && workspace.path !== '' ? workspace.path : null
+}
+
+/**
  * Ask the composed providers what still runs for a session. The same
  * waterfall archive-while-idle consults: residency is not activity — leaving
  * a conversation keeps it loaded, but only real work owes writes to disk.
@@ -1050,7 +1074,7 @@ async function purgeSession(ctx, sessionId, options) {
     title: meta?.title ?? null,
     sessionId,
     workspaceId: owner?.id ?? null,
-    workspacePath: owner?.path ?? null,
+    workspacePath: workspaceDirectory(ctx, owner),
     workspaceTitle: owner?.title ?? null,
     archived: globalSets.archived.has(sessionId) || variants.some((variant) => globalSets.archived.has(variant)),
     pinned: globalSets.pinned.has(sessionId) || variants.some((variant) => globalSets.pinned.has(variant)),
@@ -1181,7 +1205,7 @@ async function inspectSession(ctx, sessionId) {
     cwd: meta?.cwd ?? (typeof header?.cwd === 'string' ? header.cwd : null),
     blank: meta?.blank ?? false,
     at: meta?.at ?? null,
-    workspace: owner === undefined ? null : (owner.title ?? owner.path ?? null),
+    workspace: owner === undefined ? null : (owner.title ?? workspaceDirectory(ctx, owner) ?? null),
     archived: globalSets.archived.has(sessionId) || variants.some((variant) => globalSets.archived.has(variant)),
     pinned: globalSets.pinned.has(sessionId) || variants.some((variant) => globalSets.pinned.has(variant)),
     active: activity.length > 0,
@@ -1295,13 +1319,16 @@ async function scanStorage(ctx) {
     }
   }
   ghosts.sort((left, right) => left.id.localeCompare(right.id))
-  const workspaceRows = workspaces.map((workspace) => ({
-    id: workspace.id,
-    title: workspace.title ?? null,
-    path: workspace.path ?? null,
-    dirExists: typeof workspace.path === 'string' && workspace.path !== '' && existsSync(workspace.path),
-    sessionCount: (workspace.sessionIds ?? []).length,
-  }))
+  const workspaceRows = workspaces.map((workspace) => {
+    const directory = workspaceDirectory(ctx, workspace)
+    return {
+      id: workspace.id,
+      title: workspace.title ?? null,
+      path: directory,
+      dirExists: directory !== null && existsSync(directory),
+      sessionCount: (workspace.sessionIds ?? []).length,
+    }
+  })
   return {
     generatedAt: new Date().toISOString(),
     ungrouped: ungrouped.slice(0, MAX_LISTED),
@@ -1398,7 +1425,7 @@ async function purgeWorkspace(ctx, workspaceId, options) {
   const entry = newTrashEntry('workspace', {
     title: entity.title ?? null,
     workspaceId: entity.id,
-    workspacePath: entity.path ?? null,
+    workspacePath: workspaceDirectory(ctx, entity),
     workspaceTitle: entity.title ?? null,
     sessionIds: members,
     archivedMembers: members.filter((id) => globalSets.archived.has(id)),
@@ -1434,8 +1461,9 @@ async function purgeWorkspace(ctx, workspaceId, options) {
   }
   const keepDirectory = options !== undefined && options !== null && options.includeDirectory === false
   let directoryMoved = 0
-  if (!keepDirectory && typeof entity.path === 'string' && entity.path !== '' && existsSync(entity.path)) {
-    const directoryMoves = await moveToTrash(entry.id, [entity.path])
+  const directory = workspaceDirectory(ctx, entity)
+  if (!keepDirectory && directory !== null && existsSync(directory)) {
+    const directoryMoves = await moveToTrash(entry.id, [directory])
     entry.moved.push(...directoryMoves)
     directoryMoved = directoryMoves.length
   }
