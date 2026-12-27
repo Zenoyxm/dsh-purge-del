@@ -43,6 +43,18 @@
       },
       "versions": [
         {
+          "version": "0.3.0",
+          "publishTimestamp": 1798352638,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Zenoyxm/dsh-purge-del.git",
+            "commit": "b47c5f0ff5f41bdd5793a80ccbcfb1aa9583fc79"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "0.2.0",
           "publishTimestamp": 1798181337,
           "source": {
